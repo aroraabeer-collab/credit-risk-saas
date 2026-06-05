@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --lavender-bg:    #d3d8f3;
+  --lavender-card:  #c3cbef;
+  --lavender-deep:  #b3bce8;
+  --cream:          #f3eee4;
+  --cream-deep:     #ebe5d7;
+  --ink:            #0c0c0c;
+  --ink-soft:       #1f1f24;
+}
+
+body {
+  background: var(--lavender-bg);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer utilities {
+  .bg-lavender      { background-color: var(--lavender-bg); }
+  .bg-lavender-card { background-color: var(--lavender-card); }
+  .bg-lavender-deep { background-color: var(--lavender-deep); }
+  .bg-cream         { background-color: var(--cream); }
+  .bg-cream-deep    { background-color: var(--cream-deep); }
+  .text-ink         { color: var(--ink); }
+  .text-ink-soft    { color: var(--ink-soft); }
+}
+
+/* Hide number input spinners */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
