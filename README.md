@@ -11,6 +11,24 @@ ensemble model and explains the decision with SHAP.
 └────────────────────┘                                 └────────────────────────┘
 ```
 
+## About the Model
+
+The credit risk model is a two-model ensemble that decides whether a loan
+applicant is likely to default. **XGBoost** (a forest of decision trees) learns
+rules like "high DTI + high utilization + 60-month term = risky" from 57,765
+historical loans, while **KNN (k=21)** looks up the 21 most similar past
+borrowers and averages their outcomes. Both raw probabilities are passed
+through **isotonic calibration** so a "70%" actually means 70% of similar
+borrowers defaulted, then blended via **adaptive weighting** — normally 50/50,
+but shifting up to 85% toward XGBoost when the applicant lands in a sparse
+region of feature space (since KNN extrapolates poorly when there's nothing
+similar to compare against). The 12 inputs cover loan terms, income, debt-to-
+income, housing status, and credit utilization. Output is a default probability,
+an approve/reject decision, a risk tier, the effective model weights used, an
+outlier flag, and a per-feature **SHAP** explanation of exactly what pushed the
+decision in each direction. Test set: **96.28% accuracy, 0.9567 AUC, F1 of
+0.9264** on 19,256 loans never seen during training, with sub-100ms inference.
+
 ## What's Included
 
 This is the complete SaaS app — frontend + backend + bundled model.
